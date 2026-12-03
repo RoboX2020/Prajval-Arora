@@ -52,7 +52,7 @@ export const ContributionsPage: React.FC = () => {
           <h1 className="mt-5 font-display text-[clamp(3rem,9vw,6rem)] leading-[0.95] tracking-tight text-[#f0e6d4]">Contributions<br /><span className="italic text-[#d4b87a]">merged upstream.</span></h1>
         </div>
         <div className="flex flex-col justify-end">
-          <p className="text-lg leading-relaxed text-[#c4b49a]">Since September 2026 I have been sending fixes and tests to open source robotics, simulation and vision libraries. These are the pull requests maintainers reviewed and merged, newest first.</p>
+          <p className="text-lg leading-relaxed text-[#c4b49a]">Since September 2026 I have been sending fixes and tests to open source robotics, simulation, vision and solver libraries. These are the pull requests maintainers reviewed and merged, newest first.</p>
         </div>
       </section>
       <dl className="grid gap-6 border-y border-[#3d3228] py-6 sm:grid-cols-3">
