@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, FileText, Mail } from 'lucide-react';
 import { PERSON } from '../content';
 import { WrappedHeader } from './WrappedHeader';
 import { OriginSections } from './OriginSections';
@@ -40,7 +40,7 @@ const TOP_PROJECTS = [
 ];
 
 export const WrappedHome: React.FC = () => {
-  React.useEffect(() => { document.title = 'Prajval Arora'; }, []);
+  React.useEffect(() => { document.title = 'Prajval Arora. Independent thought, interdisciplinary build'; }, []);
   return (
     <div className="min-h-screen bg-black text-white antialiased">
       <WrappedHeader />
@@ -49,16 +49,39 @@ export const WrappedHome: React.FC = () => {
         {/* Hero */}
         <section className={`${CARD} mt-4 border border-white/10 bg-[#111]`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
-            <img src="/portraits/6616.jpg" alt="Prajval Arora" className="h-28 w-28 rounded-2xl object-cover md:h-36 md:w-36" />
+            <figure className="shrink-0">
+              <img src="/portraits/6616.jpg" alt="Prajval Arora on an Arizona street, white shirt, backpack" className="h-28 w-28 rounded-2xl object-cover md:h-36 md:w-36" />
+              <figcaption className="mt-2 max-w-36">
+                <span className="block font-display text-sm italic text-[#C8F542]">Ecce persona.</span>
+                <span className="mt-0.5 block font-mono text-[10px] leading-snug text-white/40">The working title of a person. It sits beside the name. It does not replace it.</span>
+              </figcaption>
+            </figure>
             <div className="min-w-0">
-              <h1 className="text-5xl font-black leading-[0.95] tracking-tight md:text-7xl">Prajval Arora</h1>
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8F542] md:text-[11px]">Independent thought · interdisciplinary build</p>
+              <h1 className="mt-2 text-5xl font-black leading-[0.95] tracking-tight md:text-7xl">Prajval Arora</h1>
               <div className="mt-3 flex flex-wrap items-center gap-3">
                 <span className="font-mono text-sm text-white/70">@RoboX2020</span>
                 <span className="rounded-full bg-white px-3 py-1 font-mono text-[11px] font-bold text-black">{WRAPPED.top}</span>
               </div>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+                Connecting branches that never shared a table, then making the thing that only lives there. You do not hire creativity. It arrives with independent thought.
+              </p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/50 md:text-base">
                 Robotics and Autonomous Systems at Arizona State University. A factory cell, a clinic, a classroom, and a guitar count as the same problem: invent the missing joint.
               </p>
+              <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8F542]">Currently</p>
+              <p className="mt-1 text-lg font-bold tracking-tight md:text-xl">{PERSON.role}</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href="#connect" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C8F542] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black hover:bg-white">
+                  Work with me
+                </a>
+                <a href={PERSON.resume} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white hover:border-[#C8F542]">
+                  <FileText size={14} /> Resume
+                </a>
+                <a href="mailto:prajval.2029@gmail.com" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white hover:border-[#C8F542]">
+                  <Mail size={14} /> Contact me
+                </a>
+              </div>
             </div>
           </div>
         </section>
