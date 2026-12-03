@@ -6,7 +6,7 @@ import { AxisPage } from './components/AxisPage';
 import { GetItDonePage } from './components/GetItDonePage';
 import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useNavigate } from 'react-router-dom';
-import { OriginPage } from './components/OriginPage';
+import { WrappedHome } from './components/WrappedHome';
 import { HomePage } from './components/HomePage';
 import { GameLayer } from './components/GameLayer';
 import { ShopPage } from './components/ShopPage';
@@ -83,7 +83,7 @@ const App: React.FC = () => {
     <BrowserRouter>
       <div className="w-full min-h-full">
         <Routes>
-          <Route path="/" element={<OriginPage />} />
+          <Route path="/" element={<WrappedHome />} />
           <Route path="/lab-assistant" element={<LabAssistantPage />} />
           <Route path="/building-stuff" element={<BuildingStuffPage />} />
           <Route path="/contributions" element={<ContributionsPage />} />
