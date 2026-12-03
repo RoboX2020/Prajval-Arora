@@ -135,7 +135,24 @@ export const NOW = [
     points: [
       "Support Prof. Sangram Redkar's TSMC PLC and automation training cohorts through hands-on instruction.",
       'Allen-Bradley PLCs, HMI, Dobot and conveyor integration, UR programming, color sorting, pneumatics, and circuits.',
-      'Ongoing Isaac Sim and reinforcement-learning work with a Unitree robot dog.',
+      'Isaac Sim and reinforcement-learning workflows, Isaac Sim lab guides for students, and ongoing Unitree robot-dog training.',
+    ],
+  },
+  {
+    title: 'Automation and PLC Co-Instructor',
+    place: 'TSMC Training Program',
+    when: 'Jul 2026 to Present',
+    points: [
+      'Train technicians on PLC programming, Allen-Bradley PLCs, structured text, sensors, conveyors, pneumatics, and robot-cell safety.',
+      'Troubleshooting across Ethernet, USB, EtherCAT, digital I/O, IP communications, and equipment commissioning.',
+    ],
+  },
+  {
+    title: 'Vision-Based Teleoperation',
+    place: 'Baxter Dual-Arm Robot',
+    when: 'Fall 2026',
+    points: [
+      "Camera teleoperation: MediaPipe tracks fingertip position in 3D, and Baxter's inverse kinematics maps it to arm motion.",
     ],
   },
   {
@@ -244,9 +261,9 @@ export const COLLISIONS: Collision[] = [
   {
     id: 'go2',
     fields: ['Physical AI', 'Sim-to-real'],
-    title: 'Unitree Go2 in Isaac Sim',
+    title: 'Unitree Go2 and G1 in Isaac Sim',
     result: 'Train the dog in a twin, then argue with physics.',
-    body: 'ROS 2, Isaac Sim, and Omniverse workflows for Unitree Go2. Reinforcement learning and digital twins first. Physics when the animal actually moves.',
+    body: 'ROS 2, Isaac Sim, and Omniverse workflows for Unitree Go2 and the G1 humanoid. Trained RL policies: backflips on Go2, walking and balance on G1. Digital twins first, sim-to-real next. Physics when the animal actually moves.',
     stat: 'Ongoing research',
     link: '/projects/unitree-go2',
   },
@@ -349,7 +366,7 @@ export const MORE_WORK = [
 export const SKILL_FIELDS = [
   {
     name: 'Robotics & physical AI',
-    items: ['ROS 2', 'NVIDIA Isaac Sim', 'Omniverse', 'Digital twins', 'RL', 'Kinematics', 'UR5 / UR3 / URSe', 'JAKA', 'Dobot', 'Unitree Go2', 'FANUC', 'Cobots'],
+    items: ['ROS 2', 'NVIDIA Isaac Sim', 'Omniverse', 'Digital twins', 'RL', 'PyTorch', 'Kinematics', 'Teleoperation', 'UR5 / UR3 / URSe', 'JAKA', 'Dobot', 'Baxter', 'Unitree Go2 / G1', 'FANUC', 'Cobots'],
   },
   {
     name: 'Automation & cells',
@@ -373,7 +390,7 @@ export const RECOGNITION = [
   { title: 'Honeywell Hackathon 2025', detail: '2nd place · $5,000 · jet cooling via bleed air' },
   { title: 'Honeywell Hackathon 2026', detail: '3rd place · $2,500 · automated heat-exchanger manufacturing' },
   { title: 'Microsoft Research grant', detail: '$2,500 · dam-based data-center cooling' },
-  { title: 'International Robotics Championship', detail: '1st national, most budget-efficient, 10th international' },
+  { title: 'International Robotics Championship', detail: '1st national, most budget-efficient, 10th overall internationally, first from Kanpur and Uttar Pradesh' },
   { title: 'Shark Technic, ASU', detail: '1st · best startup pitch' },
   { title: 'Masters Union CEO Challenge', detail: 'Round 2' },
   { title: 'BrainOBrain', detail: 'State topper' },
