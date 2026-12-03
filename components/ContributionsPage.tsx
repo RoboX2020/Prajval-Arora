@@ -1,3 +1,4 @@
+import { WrappedHeader } from './WrappedHeader';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -43,12 +44,7 @@ export const ContributionsPage: React.FC = () => {
   useEffect(() => { const old = document.title; document.title = 'Open source contributions · Prajval Arora'; window.scrollTo(0, 0); return () => { document.title = old; }; }, []);
   const repos = new Set(CONTRIBUTIONS.map((c) => c.repo)).size;
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
-    <header className="border-b border-[#3d3228] bg-[#241c16]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link to="/" className="font-display text-xl text-[#f0e6d4]">Prajval<span className="text-[#d4b87a]">.</span></Link>
-        <Link to="/#now" className={`${label} inline-flex min-h-11 items-center gap-2`}><ArrowLeft size={14} /> Back to portfolio</Link>
-      </div>
-    </header>
+    <WrappedHeader />
     <main className="mx-auto max-w-6xl px-5 pb-16">
       <section className="grid gap-8 pb-10 pt-12 md:grid-cols-[1.25fr_1fr] md:pt-20">
         <div>

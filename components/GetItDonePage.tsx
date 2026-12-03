@@ -1,3 +1,4 @@
+import { WrappedHeader } from './WrappedHeader';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -28,12 +29,7 @@ export const GetItDonePage: React.FC = () => {
     return () => { document.title = previous; };
   }, []);
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
-    <header className="border-b border-[#3d3228] bg-[#241c16]">
-      <div className="mx-auto flex site-shell items-center justify-between px-5 py-4">
-        <Link to="/" className="font-display text-lg text-[#f0e6d4]">Prajval<span className="text-[#d4b87a]">.</span></Link>
-        <Link to="/projects" className={`${label} flex items-center gap-2`}><ArrowLeft size={14} /> All projects</Link>
-      </div>
-    </header>
+    <WrappedHeader />
     <main className="mx-auto site-shell px-5 pb-20">
       <section className="grid gap-8 pb-10 pt-14 md:grid-cols-[1.5fr_1fr] md:pt-20">
         <div><p className={label}>Browser extension · October 2026</p>

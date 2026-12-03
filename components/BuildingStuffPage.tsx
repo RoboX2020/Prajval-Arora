@@ -1,3 +1,4 @@
+import { WrappedHeader } from './WrappedHeader';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Play, Pause, Volume2, VolumeX, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -225,10 +226,7 @@ export const BuildingStuffPage: React.FC = () => {
       </div>
     </div>
 
-    <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-5">
-      <Link to="/" className="font-display text-xl text-[#f5ead6]">Prajval<span className="text-[#e0a458]">.</span></Link>
-      <Link to="/" className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#e0a458] transition-colors hover:text-[#f5ead6]"><ArrowLeft size={14} /> Back to portfolio</Link>
-    </header>
+    <WrappedHeader />
 
     <main className="relative z-10 mx-auto flex min-h-[calc(100vh-10rem)] max-w-6xl flex-col items-center justify-center px-5 pb-16 pt-6">
       <h1 className="bs-rise-1 relative z-10 text-center font-display text-[clamp(3.4rem,11vw,8.5rem)] font-semibold leading-[0.92] tracking-tight text-[#f5ead6]">

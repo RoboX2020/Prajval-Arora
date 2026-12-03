@@ -1,3 +1,4 @@
+import { WrappedHeader } from './WrappedHeader';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -13,12 +14,7 @@ const work = [
 export const LabAssistantPage: React.FC = () => {
   useEffect(() => { const old = document.title; document.title = 'Lab assistant · Prajval Arora'; window.scrollTo(0, 0); return () => { document.title = old; }; }, []);
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
-    <header className="border-b border-[#3d3228] bg-[#241c16]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link to="/" className="font-display text-xl text-[#f0e6d4]">Prajval<span className="text-[#d4b87a]">.</span></Link>
-        <Link to="/#now" className={`${label} inline-flex min-h-11 items-center gap-2`}><ArrowLeft size={14} /> Back to portfolio</Link>
-      </div>
-    </header>
+    <WrappedHeader />
     <main className="mx-auto max-w-6xl px-5 pb-16">
       <section className="grid gap-8 pb-10 pt-12 md:grid-cols-[1.25fr_1fr] md:pt-20">
         <div><p className={label}>Arizona State University · Polytechnic</p><h1 className="mt-5 font-display text-[clamp(3.2rem,10vw,6.5rem)] leading-[0.95] tracking-tight text-[#f0e6d4]">Lab assistant.<br /><span className="italic text-[#d4b87a]">Hands on the cell.</span></h1></div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { PERSON } from '../content';
+import { WrappedHeader } from './WrappedHeader';
 import { OriginSections } from './OriginSections';
 
 // Spotify-Wrapped-style theme: flat vibrant cards, huge numbers, no effects.
@@ -42,15 +43,7 @@ export const WrappedHome: React.FC = () => {
   React.useEffect(() => { document.title = 'Prajval Arora'; }, []);
   return (
     <div className="min-h-screen bg-black text-white antialiased">
-      <header className="mx-auto flex site-shell items-center justify-between px-5 py-5">
-        <span className="text-lg font-black tracking-tight">Prajval<span className="text-[#C8F542]">.</span></span>
-        <nav className="flex flex-wrap items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-white/60">
-          <Link to="/projects" className="hover:text-white">Projects</Link>
-          <Link to="/building-stuff" className="hover:text-white">Building</Link>
-          <Link to="/contributions" className="hover:text-white">Wrapped</Link>
-          <a href="#connect" className="hover:text-white">Connect</a>
-        </nav>
-      </header>
+      <WrappedHeader />
 
       <main className="mx-auto site-shell px-5 pb-16">
         {/* Hero */}
