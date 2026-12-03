@@ -17,3 +17,25 @@ body {
 .doodle-button {
   @apply bg-black text-white px-6 py-3 font-black uppercase text-lg border-b-4 border-gray-600 rounded-lg hover:bg-gray-800 transition-colors active:translate-y-[2px] active:border-b-2 cursor-pointer;
 }
+
+/* ===== Wrapped restyle: black base, lime accent, rounded cards, no offset shadows ===== */
+html, body { background:#000 !important; color:#fff !important; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+body, .min-h-screen { background-color:#000 !important; }
+.doodle-card { background:#111 !important; color:#fff !important; border:1px solid rgba(255,255,255,.12) !important; border-radius:24px !important; box-shadow:none !important; transform:none !important; }
+.doodle-card:hover { border-color:#C8F542 !important; box-shadow:none !important; transform:none !important; }
+.doodle-button { background:#C8F542 !important; color:#000 !important; border:0 !important; border-radius:999px !important; }
+.doodle-button:hover { background:#d8ff66 !important; }
+h1,h2,h3,h4 { color:#fff; letter-spacing:-.02em; }
+.bg-white { background-color:#111 !important; color:#fff !important; }
+.text-black { color:#fff !important; }
+.bg-black:not(pre):not(code) { background-color:#C8F542 !important; color:#000 !important; }
+.bg-black .text-white, .bg-black:not(pre):not(code) * { color:#000 !important; }
+pre, pre.bg-black, .bg-gray-800, .bg-gray-900 { background-color:#0a0a0a !important; color:#e8e8e8 !important; border:1px solid rgba(255,255,255,.12); }
+pre *, .bg-gray-800 * { color:inherit; }
+.border-black { border-color:rgba(255,255,255,.14) !important; }
+[class*="shadow-[" ] { box-shadow:none !important; }
+.border-gray-200, .border-gray-800 { border-color:rgba(255,255,255,.14) !important; }
+.text-gray-500,.text-gray-600,.text-gray-700 { color:rgba(255,255,255,.65) !important; }
+.bg-blue-100,.bg-yellow-100,.bg-red-100,.bg-green-100 { background-color:#161616 !important; color:#fff !important; border-color:rgba(255,255,255,.14) !important; }
+.text-blue-600 { color:#8fb4ff !important; } .text-yellow-600 { color:#C8F542 !important; } .text-red-600 { color:#ff8a8a !important; } .text-green-600 { color:#C8F542 !important; }
+.rounded,.rounded-lg,.rounded-xl,.rounded-2xl { border-radius:20px !important; }
