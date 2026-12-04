@@ -1,0 +1,30 @@
+/* Shared Wrapped header: used by the React app and the static Bittle/Playbook pages */
+.wh{position:sticky;top:0;z-index:80;background:#000;border-bottom:1px solid rgba(255,255,255,.1);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.wh-in{max-width:72rem;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px}
+@media (min-width:1280px){.wh-in{max-width:min(94vw,92rem)}}
+.wh-logo{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:900;font-size:18px;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.wh-logo i{color:#C8F542;font-style:normal}
+.wh-nav{display:none;align-items:center;gap:18px}
+.wh-nav a{font-size:10px;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.6);text-decoration:none;white-space:nowrap}
+.wh-nav a:hover,.wh-nav a[aria-current=page]{color:#C8F542}
+.wh-tools{display:flex;align-items:center;gap:8px}
+.wh-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer}
+.wh-btn:hover{border-color:#C8F542;color:#C8F542}
+.wh-burger{display:inline-flex}
+@media (min-width:1100px){.wh-nav{display:flex}.wh-burger{display:none}}
+.wh-scrim{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.wh-panel{position:fixed;top:0;right:0;bottom:0;z-index:91;width:min(84vw,340px);background:#0b0b0b;border-left:1px solid rgba(255,255,255,.12);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;padding:16px 20px;overflow-y:auto}
+.wh-open .wh-scrim{opacity:1;pointer-events:auto}
+.wh-open .wh-panel{transform:none}
+.wh-panel-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wh-panel a.wh-link{display:flex;align-items:center;justify-content:space-between;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.08);color:#fff;text-decoration:none;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.wh-panel a.wh-link small{font-family:ui-monospace,Menlo,monospace;font-size:10px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.wh-panel a.wh-link:hover,.wh-panel a.wh-link[aria-current=page]{color:#C8F542}
+html.light .wh{background:#fff;border-bottom-color:rgba(0,0,0,.12)}
+html.light .wh-logo,html.light .wh-btn{color:#111}
+html.light .wh-nav a{color:rgba(0,0,0,.6)}
+html.light .wh-nav a:hover,html.light .wh-nav a[aria-current=page]{color:#3a5a00}
+html.light .wh-btn{border-color:rgba(0,0,0,.25)}
+html.light .wh-panel{background:#fff;border-left-color:rgba(0,0,0,.12)}
+html.light .wh-panel a.wh-link{color:#111;border-bottom-color:rgba(0,0,0,.1)}
+body.wh-lock{overflow:hidden}

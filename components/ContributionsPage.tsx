@@ -1,3 +1,4 @@
+import { WrappedHeader } from './WrappedHeader';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -42,13 +43,8 @@ const Entry: React.FC<{ c: Contribution; i: number }> = ({ c, i }) => (
 export const ContributionsPage: React.FC = () => {
   useEffect(() => { const old = document.title; document.title = 'Open source contributions · Prajval Arora'; window.scrollTo(0, 0); return () => { document.title = old; }; }, []);
   const repos = new Set(CONTRIBUTIONS.map((c) => c.repo)).size;
-  return <div className="origin-root contrib-sunny min-h-screen bg-[#1c1814] text-[#e6d9c4]">
-    <header className="border-b border-[#3d3228] bg-[#241c16]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
-        <Link to="/" className="font-display text-xl text-[#f0e6d4]">Prajval<span className="text-[#d4b87a]">.</span></Link>
-        <Link to="/#now" className={`${label} inline-flex min-h-11 items-center gap-2`}><ArrowLeft size={14} /> Back to portfolio</Link>
-      </div>
-    </header>
+  return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
+    <WrappedHeader />
     <main className="mx-auto max-w-6xl px-5 pb-16">
       <section className="grid gap-8 pb-10 pt-12 md:grid-cols-[1.25fr_1fr] md:pt-20">
         <div>
@@ -62,6 +58,15 @@ export const ContributionsPage: React.FC = () => {
       <dl className="grid gap-6 border-y border-[#3d3228] py-6 sm:grid-cols-3">
         {[[String(CONTRIBUTIONS.length), 'Merged pull requests'], [String(repos), 'Repositories'], ['Sep 2026', 'First merge in this run']].map(([v, k]) => <div key={k}><dt className={label}>{k}</dt><dd className="mt-2 font-display text-3xl text-[#d8cbb6]">{v}</dd></div>)}
       </dl>
+      <section className="mt-10 border border-[#3d3228] bg-[#241c16]/60 p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <p className={label}>My 2026 GitHub Wrapped</p>
+          <a href="https://git-wrapped.com/profiles/RoboX2020" target="_blank" rel="noreferrer" className={`${label} inline-flex items-center gap-2 hover:text-[#f0e6d4]`}>git-wrapped.com <ArrowUpRight size={14} /></a>
+        </div>
+        <a href="https://git-wrapped.com/profiles/RoboX2020" target="_blank" rel="noreferrer" className="mt-4 block">
+          <img src="https://git-wrapped.com/api/github/wrapped-card?username=RoboX2020&theme=0" alt="My 2026 GitHub Wrapped card" className="mx-auto block w-full max-w-3xl border border-[#3d3228]" loading="lazy" />
+        </a>
+      </section>
       <section className="mt-10 grid gap-6">
         {CONTRIBUTIONS.map((c, i) => <Entry key={`${c.repo}-${c.pr}`} c={c} i={i} />)}
       </section>
