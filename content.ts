@@ -182,7 +182,7 @@ export const PRACTICE = [
     body: 'AR speech-therapy device: Jetson Nano local LLM inference, stereo vision, a birdbath AR display, and speech-guidance pipelines. Hardware, camera calibration, and C++/Python prototypes. The clinic tests it now.',
   },
   {
-    title: 'Head of Research and Development',
+    title: 'Research and Development Intern',
     place: 'Tinker India Labs',
     when: 'Sept 2024 to Jan 2025',
     body: 'Robotics, IoT, CAD and SolidWorks prototyping, 3D printing, electronics assembly, and student-team mentoring for competitions.',
