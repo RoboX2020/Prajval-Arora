@@ -21,7 +21,7 @@ function StoryPanels({beat}:{beat:StoryBeat}){
 function cardMedia(p:ProjectRecord){
   const home = COLLISIONS.find(c => c.link === '/projects/'+p.slug)?.photo;
   if(p.videos?.[0])return {src:p.videos[0].poster,alt:p.videos[0].caption,kind:'Simulation still',photo:false};
-  if(p.image)return {src:p.image,alt:p.imageAlt || p.title,kind:p.slug==='get-done-phone-app'?'Phone companion':p.slug==='robostudy'?'Public draft interface':p.slug==='get-it-done'?'In action':p.slug==='isaac-sim-lab-3'?'From the lab guide':p.slug==='mark8'?'Simulation still':'Build photo',photo:p.slug==='microtube-insertion'};
+  if(p.image)return {src:p.image,alt:p.imageAlt || p.title,kind:p.slug==='dronecast'?'Live interface':p.slug==='get-done-phone-app'?'Phone companion':p.slug==='robostudy'?'Public draft interface':p.slug==='get-it-done'?'In action':p.slug==='isaac-sim-lab-3'?'From the lab guide':p.slug==='mark8'?'Simulation still':'Build photo',photo:p.slug==='microtube-insertion'};
   // Use the images already attached to this project, never a stock substitute.
   const gallery=p.gallery?.[0];
   if(home && !home.video)return {src:home.src,alt:home.alt,kind:'From the project',photo:true};
