@@ -92,6 +92,12 @@ const capturedMedia: Record<string, {src:string;alt:string;caption:string}> = {
 };
 for(const p of PROJECT_LIBRARY){const m=capturedMedia[p.slug];if(m)p.gallery=[...(p.gallery||[]),m];}
 
+const truffleLine = PROJECT_LIBRARY.find(p => p.slug === 'manufacturing-line')!;
+truffleLine.gallery = [
+  ...(truffleLine.gallery || []),
+  {src:'/projects/truffle-line-demo-still.webp',alt:'Dobot arm reaching for a demo truffle beside a packaging tray and conveyor',caption:'Still from the physical demo. The Dobot sorts 3D-printed truffles into the tray beside the conveyor.'},
+];
+
 const tapri=PROJECT_LIBRARY.find(p=>p.slug==='gotapri')!;
 tapri.gallery=[{src:'/projects/gotapri-archive.png',alt:'GoTapri archived landing page with project and sign-in links',caption:'The archived go-tapri.vercel.app landing page, captured October 7.'}];
 
