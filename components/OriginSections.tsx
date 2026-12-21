@@ -12,6 +12,7 @@ import {
   MORE_WORK,
   SKILL_FIELDS,
   RECOGNITION,
+  BOOK,
   HERO_PHOTO,
   FRAMES,
 } from '../content';
@@ -241,6 +242,29 @@ export const OriginSections: React.FC = () => {
                   <p className="mt-3 text-sm leading-relaxed text-[#b8a894]">{field.items.join(' · ')}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="book" className="mx-auto site-shell px-5 pt-24">
+          <div className="grid gap-8 border border-[#3d3228] bg-[#241c16] p-6 md:grid-cols-12 md:items-center md:p-10">
+            <div aria-hidden="true" className="mx-auto flex aspect-[2/3] w-40 flex-col justify-between border border-[#c4a35a]/50 bg-[#1c1814] p-4 md:col-span-3 md:w-full md:max-w-[12rem]">
+              <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#a89884]">Prajval Arora</span>
+              <span className="font-display text-2xl leading-tight text-[#f0e6d4]">Simplify<br />Complexities</span>
+              <span className="h-px w-10 bg-[#d4b87a]" />
+            </div>
+            <div className="md:col-span-9">
+              <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4b87a]">{BOOK.kind}</p>
+              <h2 className="mt-3 font-display text-4xl text-[#f0e6d4]">{BOOK.title}</h2>
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#d8cbb6]">{BOOK.line}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={BOOK.buy} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] bg-[#d4b87a] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#1c1814] hover:bg-[#e6c98a]">
+                  Buy on Amazon <ArrowUpRight size={14} />
+                </a>
+                <Link to={'/projects/' + BOOK.slug} className="inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#d4b87a] hover:bg-[#d4b87a]/10">
+                  View the book
+                </Link>
+              </div>
             </div>
           </div>
         </section>
