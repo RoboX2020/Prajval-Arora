@@ -35,7 +35,7 @@ export const ShopPage: React.FC = () => {
             </header>
 
             {/* Main Content */}
-            <main className="max-w-7xl mx-auto px-6 pb-24 relative z-10">
+            <main id="main" className="max-w-7xl mx-auto px-6 pb-24 relative z-10">
 
                 {/* Hero Banner */}
                 <div className="w-full h-48 md:h-64 rounded-2xl mt-8 mb-12 overflow-hidden border border-gray-800 shadow-2xl relative group">

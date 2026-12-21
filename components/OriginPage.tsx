@@ -50,7 +50,7 @@ export const OriginPage: React.FC = () => {
 
       <SiteHeader nav={nav} />
 
-      <main id="top" className="relative z-10" style={{ zIndex: 10 }}>
+      <main id="main" className="relative z-10" style={{ zIndex: 10 }}>
         <section className="mx-auto site-shell hero-section px-5 pb-8 pt-14 md:pt-20">
           <Spread media={HERO_PHOTO} reverse>
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4b87a]">

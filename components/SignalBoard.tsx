@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { EMBEDS, PERSON } from '../content';
 
 export const SignalBoard: React.FC = () => {
+  const [showCalendar, setShowCalendar] = useState(false);
   return (
     <section id="signals" className="border-y border-[#3d3228] bg-[#241c16]/80 py-24">
       <div className="mx-auto site-shell px-5">
@@ -44,7 +45,11 @@ export const SignalBoard: React.FC = () => {
             <img
               src="https://github-readme-stats.vercel.app/api?username=RoboX2020&show_icons=true&theme=dark&bg_color=1c1814&title_color=d4b87a&icon_color=c4a35a&text_color=d8cbb6&hide_border=true"
               alt="GitHub stats for RoboX2020"
-              className="w-full"
+              width={495}
+              height={195}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
             />
           </figure>
           <figure className="border border-[#3d3228] bg-[#1c1814] p-4">
@@ -54,18 +59,47 @@ export const SignalBoard: React.FC = () => {
             <img
               src="https://github-readme-stats.vercel.app/api/top-langs/?username=RoboX2020&layout=compact&theme=dark&bg_color=1c1814&title_color=d4b87a&text_color=d8cbb6&hide_border=true"
               alt="Top languages on GitHub"
-              className="w-full"
+              width={350}
+              height={165}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-full"
             />
           </figure>
         </div>
 
         <div className="mt-6 overflow-hidden border border-[#3d3228] bg-[#1c1814]">
           <p className="px-4 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a89884]">Time · thirty minutes</p>
-          <iframe
-            title="Book time with Prajval"
-            src={`${PERSON.calendly}?hide_gdpr_banner=1`}
-            className="h-[620px] w-full border-0 bg-[#1c1814]"
-          />
+          {showCalendar ? (
+            <iframe
+              title="Book time with Prajval"
+              src={`${PERSON.calendly}?hide_gdpr_banner=1`}
+              className="h-[620px] w-full border-0 bg-[#1c1814]"
+            />
+          ) : (
+            <div className="flex flex-col items-start gap-4 px-4 pb-6 pt-3">
+              <p className="max-w-xl text-sm leading-relaxed text-[#b8a894]">
+                Pick a thirty-minute slot. The calendar loads when you ask for it, so the page stays fast.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowCalendar(true)}
+                  className="border border-[#c4a35a]/60 bg-[#241c16] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#d4b87a] hover:border-[#d4b87a]"
+                >
+                  Show the calendar
+                </button>
+                <a
+                  href={PERSON.calendly}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-1 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#a89884] hover:text-[#d4b87a]"
+                >
+                  Open in Calendly <ArrowUpRight size={12} />
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

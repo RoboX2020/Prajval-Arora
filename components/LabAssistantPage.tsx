@@ -15,7 +15,7 @@ export const LabAssistantPage: React.FC = () => {
   useEffect(() => { const old = document.title; document.title = 'Lab assistant · Prajval Arora'; window.scrollTo(0, 0); return () => { document.title = old; }; }, []);
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
     <WrappedHeader />
-    <main className="mx-auto max-w-6xl px-5 pb-16">
+    <main id="main" className="mx-auto max-w-6xl px-5 pb-16">
       <section className="grid gap-8 pb-10 pt-12 md:grid-cols-[1.25fr_1fr] md:pt-20">
         <div><p className={label}>Arizona State University · Polytechnic</p><h1 className="mt-5 font-display text-[clamp(3.2rem,10vw,6.5rem)] leading-[0.95] tracking-tight text-[#f0e6d4]">Lab assistant.<br /><span className="italic text-[#d4b87a]">Hands on the cell.</span></h1></div>
         <div className="flex flex-col justify-end"><p className="text-lg leading-relaxed text-[#c4b49a]">PLCs, HMIs, robot arms, conveyors, pneumatics, and circuits. My work at ASU brings these pieces together in lab projects and hands-on instruction.</p><p className="mt-5 text-sm leading-relaxed text-[#b8a894]">Since September 2026, I have worked as a lab assistant and supported Prof. Sangram Redkar's TSMC PLC and automation training cohorts.</p></div>

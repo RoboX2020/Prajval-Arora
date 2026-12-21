@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { imgAttrs } from '../imageMeta';
 
 /** Autoplaying muted clip that only downloads and plays while it is on screen. */
 const LazyVideo: React.FC<React.VideoHTMLAttributes<HTMLVideoElement>> = ({ src, ...rest }) => {
@@ -81,7 +82,7 @@ export const Frame: React.FC<{ media: FrameMedia; className?: string; fill?: boo
           </span>
         </a>
       ) : (
-        <img src={media.src} alt={media.alt} loading="lazy" decoding="async" className={mediaClass} />
+        <img src={media.src} {...imgAttrs(media.src, fill ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 50vw, 100vw')} alt={media.alt} loading="lazy" decoding="async" className={mediaClass} />
       )}
       {!(media.video && videoFailed) && overlay}
     </figure>

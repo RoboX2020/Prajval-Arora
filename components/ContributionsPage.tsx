@@ -1,4 +1,5 @@
 import { WrappedHeader } from './WrappedHeader';
+import { imgAttrs } from '../imageMeta';
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
@@ -22,7 +23,7 @@ const Entry: React.FC<{ c: Contribution; i: number }> = ({ c, i }) => (
     </div>
     <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <a href={c.url} target="_blank" rel="noreferrer" className="block self-start border border-[#3d3228]">
-        <img src={`/contributions/${c.shot}`} alt={`Screenshot of ${c.repo} pull request ${c.pr}`} className="block w-full" loading="lazy" />
+        <img src={`/contributions/${c.shot.replace(/\.png$/, '.webp')}`} {...imgAttrs(`/contributions/${c.shot.replace(/\.png$/, '.webp')}`, '(min-width: 768px) 50vw, 100vw')} alt={`Screenshot of ${c.repo} pull request ${c.pr}`} className="block w-full" loading="lazy" decoding="async" />
       </a>
       <div className="min-w-0">
         <p className={label}>The problem</p>
@@ -45,7 +46,7 @@ export const ContributionsPage: React.FC = () => {
   const repos = new Set(CONTRIBUTIONS.map((c) => c.repo)).size;
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
     <WrappedHeader />
-    <main className="mx-auto max-w-6xl px-5 pb-16">
+    <main id="main" className="mx-auto max-w-6xl px-5 pb-16">
       <section className="grid gap-8 pb-10 pt-12 md:grid-cols-[1.25fr_1fr] md:pt-20">
         <div>
           <p className={label}>Open source</p>

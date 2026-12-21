@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     tech: ["Community", "Startup", "Networking"],
     xPosition: 13500,
     color: "#795548",
-    link: "https://gotapri.com",
+    link: "https://go-tapri.vercel.app",
     stats: "2,200+ Members"
   },
   {
