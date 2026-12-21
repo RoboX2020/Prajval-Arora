@@ -10,7 +10,7 @@ export const PERSON = {
   github: 'https://github.com/RoboX2020',
   calendly: 'https://calendly.com/prajval-2029/30min',
   resume: '/Prajval_Arora_Resume.pdf',
-  tapri: 'https://gotapri.com',
+  tapri: 'https://go-tapri.vercel.app',
   huggingface: 'https://huggingface.co/iamprajval',
   instagram: 'https://www.instagram.com/reel/DReO46_EdtP/',
   instagramAir: 'https://www.instagram.com/reel/DSyhRm6CeOL/',

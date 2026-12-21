@@ -52,7 +52,7 @@ export const SHOP_ITEMS: ShopItem[] = [
         price: "Community",
         image: "☕",
         banner: "/banner_social_2.webp",
-        link: "https://gotapri.com",
+        link: "https://go-tapri.vercel.app",
         tags: ["Startup", "Community", "ASU"],
         isPopular: true
     },
