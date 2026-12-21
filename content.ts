@@ -436,6 +436,15 @@ export const SKILL_FIELDS = [
   },
 ];
 
+export const BOOK = {
+  title: 'Simplify Complexities',
+  slug: 'simplify-complexities',
+  kind: 'Book · paperback and Kindle, October 2026',
+  line: 'A journal I kept through my teens: the lessons I think anyone in their teens should hear.',
+  body: 'Thoughts, stories and lessons on questioning the rules we repeat without thinking, using what is already around us, first principles, persistence, fear and the people around us. Stickman sketches and simple flowcharts along the way. Read it like a conversation.',
+  buy: 'https://www.amazon.com/dp/B0HNV6L6F6',
+};
+
 export const RECOGNITION = [
   { title: 'Honeywell Hackathon 2025', detail: '2nd place · $5,000 · jet cooling via bleed air' },
   { title: 'Honeywell Hackathon 2026', detail: '3rd place · $2,500 · automated heat-exchanger manufacturing' },

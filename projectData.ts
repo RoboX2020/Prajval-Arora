@@ -372,3 +372,18 @@ PROJECT_LIBRARY.unshift(
  sources:[gh('tello-lab'),{label:'Live course site',href:'https://tello.prajvalarora.com'}]
 }
 );
+
+// Dec 21 2026: the book. Title, formats and dates from the KDP publishing notices (Oct 21 Kindle, Oct 22 paperback).
+PROJECT_LIBRARY.unshift({
+ slug:'simplify-complexities',
+ title:'Simplify Complexities',
+ category:'Writing × first principles',
+ status:'Published book · paperback and Kindle',
+ summary:'A journal I kept through my teens: the lessons I think anyone in their teens should hear.',
+ overview:'Simplify Complexities is a book of thoughts, stories and lessons from my teenage years. It asks why we make everything so complicated, and works through questioning the rules we repeat without thinking, using what is already around us, and finding a simpler way through a problem. It covers first principles, being resourceful, persistence, fear, the people around us, and the stories we make out of our struggles, with stickman sketches and simple flowcharts along the way. Read it like a conversation: take what helps and leave what does not.',
+ features:['First principles and questioning the rules we repeat.','Being resourceful with what is already around you.','Persistence, fear and the people around us.','Stickman sketches and simple flowcharts throughout.'],
+ stack:['Self-published with Amazon KDP','Paperback, 6 x 9 in','Kindle eBook'],
+ flow:[],
+ limits:'Published October 2026. The book contains strong language.',
+ sources:[{label:'Buy on Amazon',href:'https://www.amazon.com/dp/B0HNV6L6F6'}]
+});
