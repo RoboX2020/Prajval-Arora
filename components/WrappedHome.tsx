@@ -16,27 +16,28 @@ const CARD = 'rounded-3xl p-6 md:p-8';
 const label = 'font-mono text-[10px] md:text-[11px] uppercase tracking-[0.22em] opacity-70';
 
 const WRAPPED = {
-  commits: '1,398',
+  commits: '1,508',
   streak: '23',
-  stars: '92',
-  top: 'Top 2%',
+  stars: '98',
+  top: 'Top 2% on GitHub Wrapped',
   bestMonth: 'November',
   bestDay: 'Mon',
   languages: [
-    { name: 'Python', pct: 37, color: '#C8F542' },
-    { name: 'TypeScript', pct: 28, color: '#F24BA7' },
-    { name: 'JavaScript', pct: 22, color: '#B9A7F9' },
-    { name: 'HTML', pct: 9, color: '#F96A1B' },
-    { name: 'C++', pct: 4, color: '#3B4BF5' },
+    { name: 'Python', pct: 38, color: '#C8F542' },
+    { name: 'TypeScript', pct: 27, color: '#F24BA7' },
+    { name: 'JavaScript', pct: 21, color: '#B9A7F9' },
+    { name: 'HTML', pct: 10, color: '#F96A1B' },
+    { name: 'C', pct: 4, color: '#3B4BF5' },
   ],
 };
 
 const TOP_PROJECTS = [
-  { n: '01', title: 'AXIS', note: 'One shared airspace, two cockpit perspectives', href: '/axis' },
-  { n: '02', title: 'Get Done', note: 'Focus extension that makes you finish', href: '/get-it-done' },
-  { n: '03', title: 'Bittle', note: 'Robot dog, full build log and docs', href: '/projects/bittle' },
-  { n: '04', title: 'Dobot + Opta PLC line', note: 'Factory cell: conveyors, pneumatics, vision', href: '/projects/dobot-plc' },
-  { n: '05', title: 'Air Guitar', note: 'Playable guitar from a gyroscope', href: '/projects/air-guitar' },
+  { n: '01', title: 'Agentic CAM for a 5-axis CNC', note: 'Part file to checked G-code, with a spindle watchdog. Cut a chess rook in wood', href: '/projects/agentic-cam' },
+  { n: '02', title: 'FANUC CRX + ROS 2 bridge', note: 'ROS 2 control of a real FANUC cobot over EtherNet/IP, no extra options', href: '/projects/fanuc-crx-ros2' },
+  { n: '03', title: 'Truffle packaging line', note: 'Four Dobot arms and an Opta PLC; I built the arm-to-PLC link', href: '/projects/manufacturing-line' },
+  { n: '04', title: 'XL330 duck robot', note: 'Isaac Lab RL policy run on the real biped at 50 Hz', href: '/projects/xl330-duck' },
+  { n: '05', title: 'Baxter teleoperation', note: 'Move a real Baxter arm with a fingertip and a camera', href: '/projects/baxter-teleop' },
+  { n: '06', title: 'Mark8', note: 'Solo Cal Hacks build, Fetch.ai honourable mention', href: '/projects/mark8' },
 ];
 
 export const WrappedHome: React.FC = () => {
@@ -45,15 +46,15 @@ export const WrappedHome: React.FC = () => {
     <div className="min-h-screen bg-black text-white antialiased">
       <WrappedHeader />
 
-      <main className="mx-auto site-shell px-5 pb-16">
+      <main id="main" className="mx-auto site-shell px-5 pb-16">
         {/* Hero */}
         <section className={`${CARD} mt-4 border border-white/10 bg-[#111]`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-center">
             <figure className="shrink-0">
-              <img src="/portraits/6616.jpg" alt="Prajval Arora on an Arizona street, white shirt, backpack" className="h-28 w-28 rounded-2xl object-cover md:h-36 md:w-36" />
+              <img src="/portraits/6616-320.webp" alt="Prajval Arora on an Arizona street, white shirt, backpack" width={144} height={144} fetchPriority="high" decoding="async" className="h-28 w-28 rounded-2xl object-cover md:h-36 md:w-36" />
               <figcaption className="mt-2 max-w-36">
                 <span className="block font-display text-sm italic text-[#C8F542]">Ecce persona.</span>
-                <span className="mt-0.5 block font-mono text-[10px] leading-snug text-white/40">The working title of a person. It sits beside the name. It does not replace it.</span>
+                <span className="mt-0.5 block font-mono text-[10px] leading-snug text-white/60">The working title of a person. It sits beside the name. It does not replace it.</span>
               </figcaption>
             </figure>
             <div className="min-w-0">
@@ -71,6 +72,7 @@ export const WrappedHome: React.FC = () => {
               </p>
               <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.24em] text-[#C8F542]">Currently</p>
               <p className="mt-1 text-lg font-bold tracking-tight md:text-xl">{PERSON.role}</p>
+              <p className="mt-1 text-sm text-white/70">Sophomore, B.S.E. expected May 2029 · Lab assistant to Prof. Sangram Redkar</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a href="#connect" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C8F542] px-5 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-black hover:bg-white">
                   Work with me
@@ -138,7 +140,7 @@ export const WrappedHome: React.FC = () => {
             {TOP_PROJECTS.map((p) => (
               <li key={p.n}>
                 <Link to={p.href} className="group flex items-baseline gap-4 py-3">
-                  <span className="font-mono text-sm text-white/40">{p.n}</span>
+                  <span className="font-mono text-sm text-white/60">{p.n}</span>
                   <span className="min-w-0">
                     <span className="block text-lg font-bold tracking-tight group-hover:text-[#C8F542] md:text-xl">{p.title}</span>
                     <span className="block text-sm text-white/50">{p.note}</span>

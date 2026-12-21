@@ -1,4 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+
+/** Autoplaying muted clip that only downloads and plays while it is on screen. */
+const LazyVideo: React.FC<React.VideoHTMLAttributes<HTMLVideoElement>> = ({ src, ...rest }) => {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') { setVisible(true); return; }
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setVisible(true); el.play().catch(() => {}); }
+      else el.pause();
+    }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <video ref={ref} src={visible ? src : undefined} preload="none" autoPlay={visible} {...rest} />;
+};
 
 export type FrameMedia = {
   src: string;
@@ -39,10 +56,9 @@ export const Frame: React.FC<{ media: FrameMedia; className?: string; fill?: boo
       className={`frame relative overflow-hidden bg-[#241c16] ${fill ? 'h-full min-h-[22rem]' : ''} ${className}`}
     >
       {media.video && !videoFailed ? (
-        <video
+        <LazyVideo
           src={media.src}
           aria-label={media.alt}
-          autoPlay
           muted
           loop
           playsInline
@@ -65,7 +81,7 @@ export const Frame: React.FC<{ media: FrameMedia; className?: string; fill?: boo
           </span>
         </a>
       ) : (
-        <img src={media.src} alt={media.alt} className={mediaClass} />
+        <img src={media.src} alt={media.alt} loading="lazy" decoding="async" className={mediaClass} />
       )}
       {!(media.video && videoFailed) && overlay}
     </figure>

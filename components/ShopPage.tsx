@@ -40,7 +40,7 @@ export const ShopPage: React.FC = () => {
                 {/* Hero Banner */}
                 <div className="w-full h-48 md:h-64 rounded-2xl mt-8 mb-12 overflow-hidden border border-gray-800 shadow-2xl relative group">
                     <img
-                        src="/garage_banner.png"
+                        src="/garage_banner.webp"
                         alt="Internet Garage"
                         className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 hover:scale-105 transform"
                     />
@@ -112,7 +112,7 @@ export const ShopPage: React.FC = () => {
                             {/* Image Area - Updated for Banner */}
                             <div className="h-40 bg-[#151515] relative overflow-hidden group-hover:bg-[#121212] transition-colors border-b border-gray-800">
                                 <img
-                                    src={item.banner || "/garage_banner.png"}
+                                    src={item.banner || "/garage_banner.webp"}
                                     alt={item.title}
                                     className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-all duration-500 hover:scale-110 filter grayscale group-hover:grayscale-0"
                                 />

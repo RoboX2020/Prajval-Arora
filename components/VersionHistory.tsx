@@ -96,7 +96,7 @@ export const VersionHistory: React.FC<VersionHistoryProps> = ({ variant = 'ink' 
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#d4b87a]">{v.version}</span>
                       {isCurrent(v.href, location.pathname) && (
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a7a68]">you are here</span>
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#a89884]">you are here</span>
                       )}
                     </div>
                     <p className="mt-1 font-display text-xl text-[#f0e6d4]">{v.title}</p>

@@ -1,0 +1,4 @@
+/* Tailwind is compiled at build time (it used to load the 400 kB Play CDN and compile in the browser). */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

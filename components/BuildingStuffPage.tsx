@@ -71,7 +71,7 @@ const CLIPS: Clip[] = [
   {
     id: 'lab',
     src: '/lab/lab-setup.mp4',
-    poster: '/lab/lab-setup-poster.jpg',
+    poster: '/lab/lab-setup-poster.webp',
     label: 'Building stuff in lab',
     description: 'Unboxing and setting up new benchtop robot arms on the lab bench.',
     orientation: 'portrait',
@@ -79,7 +79,7 @@ const CLIPS: Clip[] = [
   {
     id: 'event',
     src: '/lab/event-hosted.mp4',
-    poster: '/lab/event-hosted-poster.jpg',
+    poster: '/lab/event-hosted-poster.webp',
     label: 'Event organised and hosted by me',
     description: 'A quick selfie pass through the room while attendees work at their tables.',
     orientation: 'landscape',
@@ -328,7 +328,7 @@ export const BuildingStuffPage: React.FC = () => {
         <div className="relative z-30 mt-5 flex flex-col items-center gap-3">
           <div key={clip.id} className="bs-label flex flex-col items-center gap-1.5 text-center">
             <span className="font-display text-xl italic text-[#e0a458]">{clip.label}</span>
-            <span className="max-w-md px-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[#8a7a68]">{clip.description}</span>
+            <span className="max-w-md px-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[#a89884]">{clip.description}</span>
           </div>
           <div className="flex items-center gap-5">
             <button type="button" onClick={() => nav(-1)} aria-label="Previous video"
@@ -351,7 +351,7 @@ export const BuildingStuffPage: React.FC = () => {
     </main>
 
     <footer className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 pb-6">
-      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a7a68]">Prajval Arora</span>
+      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#a89884]">Prajval Arora</span>
       <Link to="/projects" className="inline-flex min-h-11 items-center font-mono text-[10px] uppercase tracking-[0.18em] text-[#e0a458] transition-colors hover:text-[#f5ead6]">Project library</Link>
     </footer>
   </div>;

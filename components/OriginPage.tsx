@@ -96,7 +96,7 @@ export const OriginPage: React.FC = () => {
           <div className="mx-auto grid site-shell gap-px md:grid-cols-2">
             {LAWS.map((item) => (
               <article key={item.law} className="px-5 py-8 md:px-8">
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8a7a68]">Conventional law</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#a89884]">Conventional law</p>
                 <p className="mt-2 font-display text-2xl text-[#9a8a76] line-through decoration-[#c4a35a]/80 decoration-2">
                   {item.law}
                 </p>
@@ -151,7 +151,7 @@ export const OriginPage: React.FC = () => {
                   <article key={job.title}>
                     <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#d4b87a]">{job.when}</p>
                     <h3 className="mt-1 font-display text-2xl text-[#f0e6d4]">{job.title}</h3>
-                    <p className="text-sm text-[#8a7a68]">{job.place}</p>
+                    <p className="text-sm text-[#a89884]">{job.place}</p>
                     <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#d8cbb6]">
                       {job.points.map((p) => (
                         <li key={p} className="border-l border-[#c4a35a]/50 pl-4">
@@ -204,9 +204,9 @@ export const OriginPage: React.FC = () => {
                 <article key={c.id} className="flex flex-col border border-[#3d3228] bg-[#1c1814] p-6">
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#d4b87a]">
                     <span>{c.fields[0]}</span>
-                    <span className="text-[#8a7a68]">×</span>
+                    <span className="text-[#a89884]">×</span>
                     <span>{c.fields[1]}</span>
-                    {c.stat && <span className="ml-auto text-[#8a7a68]">{c.stat}</span>}
+                    {c.stat && <span className="ml-auto text-[#a89884]">{c.stat}</span>}
                   </div>
                   <h3 className="mt-4 font-display text-3xl text-[#f0e6d4]">{c.title}</h3>
                   <p className="mt-2 text-base italic text-[#c4b49a]">{c.result}</p>
@@ -250,7 +250,7 @@ export const OriginPage: React.FC = () => {
                 {MORE_WORK.map((w) => (
                   <article key={w.title} className="border-t border-[#3d3228] pt-4">
                     <h4 className="font-medium text-[#e6d9c4]"><Link to={w.link}>{w.title} ↗</Link></h4>
-                    <p className="mt-2 text-xs leading-relaxed text-[#8a7a68]">{w.body}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#a89884]">{w.body}</p>
                   </article>
                 ))}
               </div>
@@ -271,7 +271,7 @@ export const OriginPage: React.FC = () => {
 
           {PRACTICE.slice(1).map((job) => (
             <article key={job.title} className="grid gap-2 border-b border-[#3d3228] pb-8 md:grid-cols-12">
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8a7a68] md:col-span-3">{job.when}</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#a89884] md:col-span-3">{job.when}</p>
               <div className="md:col-span-9">
                 <h3 className="font-display text-2xl text-[#f0e6d4]">{job.title}</h3>
                 <p className="text-sm text-[#d4b87a]">{job.place}</p>
@@ -286,7 +286,7 @@ export const OriginPage: React.FC = () => {
             <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4b87a]">Offstage</p>
             <h2 className="mt-3 font-display text-4xl text-[#f0e6d4]">Play is not a footnote.</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#d8cbb6]">
-              Bollywood, a wall of live news, arms open. The same person who commissions a cell also likes to act. Independent thought includes joy.
+              Bollywood, a wall of live news, arms open. The same person who wires a robot cell also likes to act. Independent thought includes joy.
             </p>
           </Spread>
         </section>
@@ -342,12 +342,12 @@ export const OriginPage: React.FC = () => {
               <div className="mt-6 grid gap-4">
                 <a href={PERSON.linkedin} target="_blank" rel="noreferrer" className="border border-[#3d3228] bg-[#1c1814] p-5 hover:border-[#c4a35a]/60">
                   <ArrowUpRight size={18} className="text-[#d4b87a]" />
-                  <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a7a68]">LinkedIn</span>
+                  <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#a89884]">LinkedIn</span>
                   <span>prajvaldesignsmachines</span>
                 </a>
                 <a href={PERSON.github} target="_blank" rel="noreferrer" className="border border-[#3d3228] bg-[#1c1814] p-5 hover:border-[#c4a35a]/60">
                   <ArrowUpRight size={18} className="text-[#d4b87a]" />
-                  <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a7a68]">GitHub</span>
+                  <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.18em] text-[#a89884]">GitHub</span>
                   <span>RoboX2020</span>
                 </a>
               </div>
@@ -358,7 +358,7 @@ export const OriginPage: React.FC = () => {
 
       <footer className="relative z-10 border-t border-[#3d3228] px-5 py-10">
         <div className="mx-auto flex site-shell flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8a7a68]">
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#a89884]">
             © {new Date().getFullYear()} {PERSON.name} · Independence of thought
           </p>
           <VersionHistory />

@@ -1,54 +1,26 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Prajval Arora · Portfolio
 
-# Prajval Arora. Portfolio
+Source for [prajvalarora.com](https://www.prajvalarora.com). React 19, Vite 6 and Tailwind CSS 3 (compiled at build time), deployed on Vercel.
 
-New home at `/`. Previous versions live under **Version history**:
+## Pages
 
-- `/v1` circuit atlas
-- `/v1/journey` driving journey
-- `/v1/garage` internet garage
-- `/playbook` Robotics Playbook (from [Robotics-Playbook-1](https://github.com/RoboX2020/Robotics-Playbook-1))
+- `/` home, with the work, practice, collisions and recognition sections
+- `/projects` and `/projects/:slug` the project library (`projectData.ts`)
+- `/building-stuff`, `/contributions`, `/lab-assistant`, `/axis`, `/get-it-done`
+- `/playbook` the Robotics Playbook, built from `sites/playbook`
+- `/v1`, `/v1/journey`, `/v1/garage` earlier versions of the site
 
 ## Run locally
 
-**Prerequisites:** Node.js
-
-1. `npm install`
-2. Optional: set `GEMINI_API_KEY` in `.env.local` (used by the archived radio/journey)
-3. `npm run dev`
-
-## Add the blimp video
-
-The AMASS spread plays `public/portraits/blimp.mp4`. The WhatsApp clip is not in git until you put it there.
-
-From your machine (in this repo):
-
 ```bash
-cp "/Users/dr.arora/Downloads/WhatsApp Video 2026-09-20 at 23.04.29.mp4" public/portraits/blimp.mp4
+npm install
+npm run dev
 ```
 
-Or in Cursor: drag that file onto the `public/portraits` folder and rename it to **`blimp.mp4`** (exact name). Then commit.
+No API keys are built into the browser bundle. `GEMINI_API_KEY` is read only by the server route in `api/aurelium.ts`; the archived `/v1` radio uses fixed lines.
 
-If it is still a `.mov`, convert first:
+## Adding content
 
-```bash
-ffmpeg -i "/Users/dr.arora/Downloads/WhatsApp Video 2026-09-20 at 23.04.29.mp4" -c:v libx264 -pix_fmt yuv420p -movflags +faststart public/portraits/blimp.mp4
-```
-
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/drive/1ERghn41AbXiYvVi1erOkya8XZ7gEdnmN
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Copy for the home page lives in `content.ts`; project pages live in `projectData.ts`.
+- Put images in `public/` as `.webp` (about 1600 px wide at most). Every page except the home page is loaded on demand, so new pages do not slow down the first visit.
+- New routes need an entry in `vercel.json` only if they are outside `/projects/*`.

@@ -16,8 +16,8 @@ const Entry: React.FC<{ c: Contribution; i: number }> = ({ c, i }) => (
         </h3>
       </div>
       <div className="flex shrink-0 items-center gap-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8a7a68]">Merged {c.merged}</span>
-        <span className="font-display text-2xl text-[#8a7a68]">{String(i + 1).padStart(2, '0')}</span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#a89884]">Merged {c.merged}</span>
+        <span className="font-display text-2xl text-[#a89884]">{String(i + 1).padStart(2, '0')}</span>
       </div>
     </div>
     <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
