@@ -22,7 +22,7 @@ export const AxisPage: React.FC = () => {
   }, []);
   return <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4]">
     <WrappedHeader />
-    <main className="mx-auto site-shell px-5 pb-20">
+    <main id="main" className="mx-auto site-shell px-5 pb-20">
       <section className="grid gap-8 pb-10 pt-14 md:grid-cols-[1.5fr_1fr] md:pt-20">
         <div><p className={label}>Flight × shared perspective · October 2026</p>
           <h1 className="mt-5 font-display text-[clamp(4rem,12vw,8rem)] leading-none tracking-tight text-[#f0e6d4]">AXIS</h1>

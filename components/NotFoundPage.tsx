@@ -13,7 +13,7 @@ export const NotFoundPage: React.FC = () => {
   return (
     <div className="origin-root relative min-h-screen bg-[#1c1814] text-[#e6d9c4]">
       <SiteHeader />
-      <main className="mx-auto flex max-w-3xl flex-col px-5 py-24">
+      <main id="main" className="mx-auto flex max-w-3xl flex-col px-5 py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d4b87a]">Error 404</p>
         <h1 className="mt-4 font-display text-5xl leading-tight text-[#f0e6d4] md:text-7xl">This joint does not exist.</h1>
         <p className="mt-6 max-w-lg text-base leading-relaxed text-[#b8a894]">

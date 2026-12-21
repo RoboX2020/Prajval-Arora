@@ -228,7 +228,7 @@ export const BuildingStuffPage: React.FC = () => {
 
     <WrappedHeader />
 
-    <main className="relative z-10 mx-auto flex min-h-[calc(100vh-10rem)] max-w-6xl flex-col items-center justify-center px-5 pb-16 pt-6">
+    <main id="main" className="relative z-10 mx-auto flex min-h-[calc(100vh-10rem)] max-w-6xl flex-col items-center justify-center px-5 pb-16 pt-6">
       <h1 className="bs-rise-1 relative z-10 text-center font-display text-[clamp(3.4rem,11vw,8.5rem)] font-semibold leading-[0.92] tracking-tight text-[#f5ead6]">
         Building <span className="italic text-[#e0a458]">stuff.</span>
       </h1>
