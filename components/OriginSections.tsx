@@ -30,7 +30,7 @@ export const OriginSections: React.FC = () => {
 
   return (
     <div className="origin-root relative text-[#e6d9c4]">
-      <main id="top" className="relative z-10" style={{ zIndex: 10 }}>
+      <div id="top" className="relative z-10" style={{ zIndex: 10 }}>
         <section className="border-y border-[#3d3228] bg-[#241c16]/80">
           <div className="mx-auto grid site-shell gap-px md:grid-cols-2">
             {LAWS.map((item) => (
@@ -293,7 +293,7 @@ export const OriginSections: React.FC = () => {
             </Spread>
           </div>
         </section>
-      </main>
+      </div>
 
       <footer className="relative z-10 border-t border-[#3d3228] px-5 py-10">
         <div className="mx-auto flex site-shell flex-col gap-4 md:flex-row md:items-center md:justify-between">
