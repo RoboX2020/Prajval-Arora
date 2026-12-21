@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-`GEMINI_API_KEY` in `.env.local` is only used by the archived `/v1` radio and journey.
+No API keys are built into the browser bundle. `GEMINI_API_KEY` is read only by the server route in `api/aurelium.ts`; the archived `/v1` radio uses fixed lines.
 
 ## Adding content
 
