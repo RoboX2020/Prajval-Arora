@@ -3,30 +3,125 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
-    { "source": "/projects/bittle", "destination": "/projects/bittle/index.html" },
-    { "source": "/projects/bittle/", "destination": "/projects/bittle/index.html" },
-    { "source": "/building-stuff", "destination": "/index.html" },
-    { "source": "/building-stuff/", "destination": "/index.html" },
-    { "source": "/contributions", "destination": "/index.html" },
-    { "source": "/contributions/", "destination": "/index.html" },
-    { "source": "/lab-assistant", "destination": "/index.html" },
-    { "source": "/lab-assistant/", "destination": "/index.html" },
-    { "source": "/", "destination": "/index.html" },
-    { "source": "/projects/:path*", "destination": "/index.html" },
-    { "source": "/projects", "destination": "/index.html" },
-    { "source": "/axis", "destination": "/index.html" },
-    { "source": "/axis/", "destination": "/index.html" },
-    { "source": "/playbook", "destination": "/playbook/index.html" },
-    { "source": "/playbook/", "destination": "/playbook/index.html" },
-    { "source": "/v1", "destination": "/index.html" },
-    { "source": "/v1/", "destination": "/index.html" },
-    { "source": "/v1/journey", "destination": "/index.html" },
-    { "source": "/v1/journey/", "destination": "/index.html" },
-    { "source": "/v1/garage", "destination": "/index.html" },
-    { "source": "/v1/garage/", "destination": "/index.html" },
-    { "source": "/get-it-done", "destination": "/index.html" },
-    { "source": "/get-it-done/", "destination": "/index.html" },
-    { "source": "/shop", "destination": "/index.html" },
-    { "source": "/shop/", "destination": "/index.html" }
+    {
+      "source": "/projects/bittle",
+      "destination": "/projects/bittle/index.html"
+    },
+    {
+      "source": "/projects/bittle/",
+      "destination": "/projects/bittle/index.html"
+    },
+    {
+      "source": "/building-stuff",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/building-stuff/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contributions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contributions/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab-assistant",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab-assistant/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/axis",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/axis/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/playbook",
+      "destination": "/playbook/index.html"
+    },
+    {
+      "source": "/playbook/",
+      "destination": "/playbook/index.html"
+    },
+    {
+      "source": "/v1",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/v1/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/v1/journey",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/v1/journey/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/v1/garage",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/v1/garage/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/get-it-done",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/get-it-done/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/shop/",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(webp|jpg|jpeg|png|gif|svg|mp4)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
   ]
 }

@@ -28,7 +28,7 @@ export const SignalBoard: React.FC = () => {
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4b87a]">{e.kind}</span>
               <span className="mt-2 font-display text-2xl text-[#f0e6d4] group-hover:text-[#d4b87a]">{e.title}</span>
               <span className="mt-2 flex-1 text-sm leading-relaxed text-[#b8a894]">{e.body}</span>
-              <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8a7a68] group-hover:text-[#d4b87a]">
+              <span className="mt-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#a89884] group-hover:text-[#d4b87a]">
                 Open <ArrowUpRight size={12} />
               </span>
             </a>
@@ -38,7 +38,7 @@ export const SignalBoard: React.FC = () => {
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <figure className="border border-[#3d3228] bg-[#1c1814] p-4">
-            <figcaption className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8a7a68]">
+            <figcaption className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a89884]">
               GitHub · RoboX2020
             </figcaption>
             <img
@@ -48,7 +48,7 @@ export const SignalBoard: React.FC = () => {
             />
           </figure>
           <figure className="border border-[#3d3228] bg-[#1c1814] p-4">
-            <figcaption className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8a7a68]">
+            <figcaption className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a89884]">
               GitHub · most used languages
             </figcaption>
             <img
@@ -60,7 +60,7 @@ export const SignalBoard: React.FC = () => {
         </div>
 
         <div className="mt-6 overflow-hidden border border-[#3d3228] bg-[#1c1814]">
-          <p className="px-4 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#8a7a68]">Time · thirty minutes</p>
+          <p className="px-4 pt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[#a89884]">Time · thirty minutes</p>
           <iframe
             title="Book time with Prajval"
             src={`${PERSON.calendly}?hide_gdpr_banner=1`}

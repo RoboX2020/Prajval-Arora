@@ -26,7 +26,7 @@ const PixelCup: React.FC<{ className?: string; delay?: string }> = ({ className,
 
 const PixelArm: React.FC<{ className?: string; delay?: string }> = ({ className, delay }) => (
   <svg className={className} style={{ animationDelay: delay }} viewBox="0 0 24 16" width="72" height="48" shapeRendering="crispEdges" aria-hidden>
-    <rect x="1" y="6" width="5" height="4" fill="#8a7a68" />
+    <rect x="1" y="6" width="5" height="4" fill="#a89884" />
     <rect x="6" y="7" width="6" height="3" fill="#8a6a3c" />
     <rect x="12" y="5" width="3" height="7" fill="#d4b87a" />
     <rect x="15" y="2" width="3" height="3" fill="#c4a35a" />

@@ -198,12 +198,12 @@ export const PROJECTS: Project[] = [
     id: 'p_barrow',
     type: 'project',
     title: "AR Speech Assistant",
-    description: "I built an AR speech therapy device. Barrow Institute tests it in clinic.",
-    details: "An AR-assisted speech therapy device built from the ground up at the Barrow Institute, Arizona: a Jetson Nano running local LLM inference, a stereo camera, and a birdbath AR display worn by the patient.\n\nFor aphasia patients it listens to attempted speech and guides pronunciation correction in real time. For apraxia patients it continuously narrates the patient's surroundings to support context and comprehension.\n\nI built the hardware integration, the vision pipeline, and the speech-correction logic, developed alongside Dr. Catherine's research team. It's currently in clinical testing and moving toward forming an LLC.",
+    description: "A team AR speech therapy prototype at the Barrow Institute.",
+    details: "An AR-assisted speech therapy prototype at the Barrow Institute, Arizona: a Jetson Nano running local LLM inference, a stereo camera, and a birdbath AR display worn by the patient.\n\nFor aphasia patients it listens to attempted speech and guides pronunciation correction in real time. For apraxia patients it continuously narrates the patient's surroundings to support context and comprehension.\n\nI built the hardware integration, the vision pipeline, and the speech-correction logic, developed alongside Dr. Catherine's research team.",
     tech: ["Jetson Nano", "Local LLM", "Stereo Vision", "AR Display"],
     xPosition: 24500,
     color: "#2563EB",
-    stats: "In Clinical Testing"
+    stats: "Sept 2025 to Mar 2026"
   },
   {
     id: 'p_celia',
@@ -251,9 +251,9 @@ export const PROJECTS: Project[] = [
     id: 'p_asu_programs',
     type: 'project',
     title: "ASU Programs",
-    description: "Drone Devils (lead engineer), Venture Devils & Changemaker Central.",
-    details: "I serve as Lead Engineer for Drone Devils at ASU. I personally built a plane, a boat, and an FPV car.\n\nI develop my startup through Venture Devils, ASU's venture accelerator.\n\nI helped organize and judge competition rounds at Changemaker Central, ASU.",
-    tech: ["Drone Devils", "Venture Devils", "Changemaker Central"],
+    description: "Venture Devils & Changemaker Central.",
+    details: "I develop my startup through Venture Devils, ASU's venture accelerator.\n\nI helped organize and judge competition rounds at Changemaker Central, ASU.",
+    tech: ["Venture Devils", "Changemaker Central"],
     xPosition: 31500,
     color: "#8C1D40"
   },

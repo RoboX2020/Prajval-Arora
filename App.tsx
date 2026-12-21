@@ -1,18 +1,25 @@
-import { LabAssistantPage } from './components/LabAssistantPage';
-import { BuildingStuffPage } from './components/BuildingStuffPage';
-import { ContributionsPage } from './components/ContributionsPage';
-import { ProjectsPage, ProjectPage } from './components/ProjectLibrary';
-import { AxisPage } from './components/AxisPage';
-import { GetItDonePage } from './components/GetItDonePage';
-import React, { useEffect } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useNavigate } from 'react-router-dom';
 import { WrappedHome } from './components/WrappedHome';
-import { HomePage } from './components/HomePage';
-import { GameLayer } from './components/GameLayer';
-import { ShopPage } from './components/ShopPage';
-import { SiteHeader } from './components/SiteHeader';
-import { NotFoundPage } from './components/NotFoundPage';
 import { audioService } from './services/audioService';
+
+// Every page except the home page loads on demand, so the first visit only downloads what it shows.
+const named = <T extends Record<string, React.ComponentType<any>>>(load: () => Promise<T>, key: keyof T) =>
+  lazy(() => load().then((m) => ({ default: m[key] as React.ComponentType<any> })));
+const LabAssistantPage = named(() => import('./components/LabAssistantPage'), 'LabAssistantPage');
+const BuildingStuffPage = named(() => import('./components/BuildingStuffPage'), 'BuildingStuffPage');
+const ContributionsPage = named(() => import('./components/ContributionsPage'), 'ContributionsPage');
+const ProjectsPage = named(() => import('./components/ProjectLibrary'), 'ProjectsPage');
+const ProjectPage = named(() => import('./components/ProjectLibrary'), 'ProjectPage');
+const AxisPage = named(() => import('./components/AxisPage'), 'AxisPage');
+const GetItDonePage = named(() => import('./components/GetItDonePage'), 'GetItDonePage');
+const HomePage = named(() => import('./components/HomePage'), 'HomePage');
+const GameLayer = named(() => import('./components/GameLayer'), 'GameLayer');
+const ShopPage = named(() => import('./components/ShopPage'), 'ShopPage');
+const SiteHeader = named(() => import('./components/SiteHeader'), 'SiteHeader');
+const NotFoundPage = named(() => import('./components/NotFoundPage'), 'NotFoundPage');
+
+const PageFallback: React.FC = () => <div className="min-h-screen bg-black" aria-busy="true" />;
 
 const CircuitArchive: React.FC = () => {
   const [view, setView] = React.useState<'home' | 'game'>('home');
@@ -48,7 +55,10 @@ const GarageArchive: React.FC = () => (
 
 const App: React.FC = () => {
   useEffect(() => {
+    // Hover sounds wait for the first click, so no audio starts before the visitor interacts.
+    let interacted = false;
     const handleGlobalClick = (e: MouseEvent) => {
+      interacted = true;
       const target = e.target as HTMLElement;
       const interactive = target.closest('button, a, [role="button"]');
       if (interactive) {
@@ -57,6 +67,7 @@ const App: React.FC = () => {
     };
 
     const handleGlobalMouseOver = (e: MouseEvent) => {
+      if (!interacted) return;
       const target = e.target as HTMLElement;
       const interactive = target.closest('button, a, [role="button"]');
 
@@ -82,6 +93,7 @@ const App: React.FC = () => {
   return (
     <BrowserRouter>
       <div className="w-full min-h-full">
+        <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<WrappedHome />} />
           <Route path="/lab-assistant" element={<LabAssistantPage />} />
@@ -97,6 +109,7 @@ const App: React.FC = () => {
           <Route path="/shop" element={<Navigate to="/v1/garage" replace />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </div>
     </BrowserRouter>
   );
