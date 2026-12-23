@@ -387,3 +387,57 @@ PROJECT_LIBRARY.unshift({
  limits:'Published October 2026. The book contains strong language.',
  sources:[{label:'Buy on Amazon',href:'https://www.amazon.com/dp/B0HNV6L6F6'}]
 });
+
+// Dec 23 2026: OpenBots builds shown on the portfolio while the OpenBots site focuses on OpenCAM.
+// Sourced from the OpenBots-PAI/openbots READMEs. The repository is private, so no source links.
+PROJECT_LIBRARY.unshift(
+{
+ slug:'selfprog', title:'SelfProg', category:'Microcontrollers × AI agents', status:'Simulator and 122 tests · not yet on a physical board',
+ summary:'An ESP32 or Pico W board that writes, tries and keeps its own MicroPython programs from a sentence in plain English.',
+ overview:'Wire an LED to a board, type or say "pulse the LED like a heartbeat", and the board writes its own program and runs it. No IDE, no compiling and no cable once it is set up. SelfProg runs on MicroPython, asks the AI you choose for a short program over Wi-Fi, checks it, and runs it with guard rails so a bad program cannot brick the board: no imports, no exec or file access, only named devices on allowed pins, a 10-second trial for every new program, rollback on a crash and a reset on a hang. You set it up from your phone through the board\'s own hotspot and program it from a phone page locked with a PIN. It supports eight boards, from the ESP32 DevKit and XIAO ESP32S3 to the Raspberry Pi Pico W and Pico 2 W.',
+ features:[
+  'Plain-English requests, typed or dictated, turned into a checked MicroPython program on the board.',
+  'Program checker plus per-board pin allow lists that block the flash, PSRAM, USB, camera and Wi-Fi pins.',
+  'Trial run, last-known-good rollback and hang reset, so a bad program never bricks the board.',
+  'Phone setup through the board\'s hotspot, and a PIN-locked phone page to program it.',
+  'Bring your own AI: a Claude, OpenAI or Gemini key, an OpenRouter sign-in, or a local model. Keys stay on the board.',
+  'A desktop simulator that runs the real firmware with pretend pins and a live virtual LED.'
+ ],
+ stack:['MicroPython','ESP32, ESP32-S3, ESP32-C3','Raspberry Pi Pico W','Python simulator','Phone web app'],
+ flow:['Flash MicroPython and copy SelfProg onto the board.','Join the board\'s hotspot from your phone and connect Wi-Fi and your AI.','Type or say what the LED, servo or buzzer should do.','The board writes the program, tries it, and keeps it if it runs.'],
+ limits:'Tested with 122 automated tests and the desktop simulator. It has not run on a physical board yet. Part of OpenBots; the repository is private for now.',
+ sources:[]
+},
+{
+ slug:'openbots-teach', title:'OpenBots Teach', category:'Robot learning × AI agents', status:'Simulation only · 131 tests',
+ summary:'Describe a robot skill in words, a photo or a short video, and an agent writes the task and reward, trains a policy in simulation and checks it.',
+ overview:'OpenBots Teach (prompt2policy) turns a request like "walk forward 50 cm then turn left" or "sit" into a checked task spec for a robot it already knows. Walking and turning reuse a trained skill; a new gait style retrains with new reward weights; poses get keyframed targets and their own policy. It previews training on a laptop CPU in MuJoCo in minutes, runs the real training in Isaac Lab on a GPU, revises the reward between rounds from failed checks, and exports a policy that is parity-checked before it can go near hardware. Any policy has to pass a simulated controller board first, then staged robot runs (suspended, then slow on the ground, then full) behind a typed safety confirmation, an e-stop and watchdogs. It also ships a robot library: 41 robots, from the Unitree Go2 and G1 to the Franka Panda, each with a ready simulation environment, read from the maker\'s own model and kept under its own license.',
+ features:[
+  'Text, voice, photo or video in; a checked task spec, reward and trained policy out.',
+  'An offline planner for common asks, or the AI you choose for anything else.',
+  'MuJoCo preview on CPU and Isaac Lab for the real training, with reward revision between rounds.',
+  'Hardware gate: simulated-board pass, staged runs, a typed safety sentence, e-stop and torque cut-offs.',
+  'Robot library of 41 robots with ready environments and a gymnasium wrapper for SB3, CleanRL, skrl and rl_games.'
+ ],
+ stack:['Python','MuJoCo','Isaac Lab','PyTorch','ONNX','gymnasium'],
+ flow:['Describe the skill.','The agent writes and checks the task and reward.','Train in simulation and check the result.','Export, pass the simulated board, then run in stages behind the safety gate.'],
+ limits:'Simulation only so far, tested with 131 automated tests. No policy from it has been run on a real robot yet. Library robots are downloaded from their original sources, each under its own license. Part of OpenBots; the repository is private for now.',
+ sources:[]
+},
+{
+ slug:'openbots-mcp', title:'OpenBots MCP server', category:'Developer tools × robotics', status:'44 tests against the SelfProg simulator',
+ summary:'Drive SelfProg boards and OpenBots Teach from Claude Code, Claude Desktop or Codex, with your own AI account.',
+ overview:'An MCP server that lets the AI you already use write programs for SelfProg boards, test them in the simulator, push them to a board on your Wi-Fi, and run the OpenBots Teach training pipeline. The server never handles a model, an API key or a subscription: your AI client does the thinking with your account, and the server only runs tools on your computer and talks to boards on your own network. Every tool that changes what a board or robot does first returns a preview and sends nothing; it acts only after you say yes. Stopping is always allowed without a confirmation.',
+ features:[
+  'Tools to read board profiles, check and simulate programs, push them, stop them and roll back.',
+  'Every hardware-changing tool previews first and needs your yes.',
+  'Teach tools to check a task, train in simulation and follow each round\'s metrics.',
+  'Real-robot runs keep every Teach safety guard, including the safety sentence that only you type.',
+  'Installs as a Claude Code plugin or for Claude Desktop and Codex.'
+ ],
+ stack:['Python','Model Context Protocol','Claude Code','Claude Desktop','OpenAI Codex'],
+ flow:['Install the server in your AI client.','Ask for a behaviour in plain English.','The AI writes and simulates the program, then shows you a preview.','You say yes, and it runs on the board with rollback on a crash.'],
+ limits:'Tested with 44 automated tests against the SelfProg simulator, not yet with a physical board. Part of OpenBots; the repository is private for now.',
+ sources:[]
+}
+);
