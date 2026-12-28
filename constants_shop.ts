@@ -204,7 +204,7 @@ export const SHOP_ITEMS: ShopItem[] = [
         price: "HealthTech",
         image: "🧬",
         banner: "/banner_social_2.webp",
-        link: "https://celialife.com/",
+        link: "https://celia.prajvalarora.com/",
         tags: ["AI", "Health", "Startup"]
     },
     {
@@ -284,7 +284,7 @@ export const SHOP_ITEMS: ShopItem[] = [
         price: "Community",
         image: "🌍",
         banner: "/banner_social_2.webp",
-        link: "https://startupworld.online",
+        link: "https://startupworld.prajvalarora.com/",
         tags: ["Startup", "Network"]
     },
     {

@@ -441,3 +441,17 @@ PROJECT_LIBRARY.unshift(
  sources:[]
 }
 );
+
+// Dec 28 2026: archived past projects back on prajvalarora.com subdomains.
+{const c=PROJECT_LIBRARY.find(p=>p.slug==='celialife')!; c.status='Project archive · hosted'; c.liveDemo='https://celia.prajvalarora.com/'; c.liveNote='Archived prototype, hosted as last deployed. The original celialife.com domain is no longer pointed at it.';}
+PROJECT_LIBRARY.push({
+ slug:'startupworld', title:'StartupWorld', category:'Community × collaboration', status:'Project archive · hosted',
+ liveDemo:'https://startupworld.prajvalarora.com/', liveNote:'Archived as last deployed. The original startupworld.online domain has lapsed, so it lives on a prajvalarora.com subdomain now.',
+ summary:'The Tapri collaboration hub: start a project, find people to build it with, and browse what others are making.',
+ overview:'StartupWorld was the web home for Tapri\'s builders: a place to create a project (a "Tapri"), list the roles it needs, and find people who want to join. It has project listings with open positions, a page of learning tracks, and sign-in so members can create and join projects. I built it in 2025 alongside the Tapri Builder Club community.',
+ features:['Create a project and list the roles it needs.','Browse projects with member counts and open positions.','Learning tracks for members.','Light and dark themes.'],
+ stack:['Next.js','React','TypeScript','Vercel'],
+ flow:['Start a Tapri for your idea.','List the roles you need.','Builders browse and join.'],
+ limits:'An archive of a 2025 build. The listings and figures on the page are as they were left, not current.',
+ sources:[]
+});
