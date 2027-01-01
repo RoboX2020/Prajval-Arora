@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route, useNavigate } from 'react-router-dom';
-import { WrappedHome } from './components/WrappedHome';
+import { SimpleHome } from './components/SimpleHome';
 import { audioService } from './services/audioService';
 
 // Every page except the home page loads on demand, so the first visit only downloads what it shows.
@@ -95,7 +95,7 @@ const App: React.FC = () => {
       <div className="w-full min-h-full">
         <Suspense fallback={<PageFallback />}>
         <Routes>
-          <Route path="/" element={<WrappedHome />} />
+          <Route path="/" element={<SimpleHome />} />
           <Route path="/lab-assistant" element={<LabAssistantPage />} />
           <Route path="/building-stuff" element={<BuildingStuffPage />} />
           <Route path="/contributions" element={<ContributionsPage />} />

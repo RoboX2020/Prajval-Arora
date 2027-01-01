@@ -6,16 +6,17 @@ import { ThemeToggle } from './ThemeToggle';
 // Mirrors public/wrapped-shell.js (used by the static Bittle and Playbook pages). Keep the two lists in sync.
 const NAV: { label: string; href: string; note: string; external?: boolean }[] = [
   { label: 'Projects', href: '/projects', note: 'Library' },
+  { label: 'Experience', href: '/#experience', note: 'Work history' },
+  { label: 'Open source', href: '/contributions', note: 'Merged PRs' },
+  { label: 'Resume', href: '/Prajval_Arora_Resume.pdf', note: 'PDF', external: true },
+  { label: 'Contact', href: '/#connect', note: 'Email' },
   { label: 'Building', href: '/building-stuff', note: 'Making' },
-  { label: 'Wrapped', href: '/contributions', note: 'Open source' },
+  { label: 'Lab Assistant', href: '/lab-assistant', note: 'Lab' },
   { label: 'AXIS', href: '/axis', note: 'Airspace' },
   { label: 'Get Done', href: '/get-it-done', note: 'Focus' },
-  { label: 'Lab Assistant', href: '/lab-assistant', note: 'Lab' },
   { label: 'Bittle', href: '/projects/bittle', note: 'Robot dog', external: true },
   { label: 'Playbook', href: '/playbook', note: 'Robotics', external: true },
   { label: 'Archive', href: '/v1', note: 'Earlier site' },
-  { label: 'Resume', href: '/Prajval_Arora_Resume.pdf', note: 'PDF', external: true },
-  { label: 'Connect', href: '/#connect', note: 'Contact' },
 ];
 
 export const WrappedHeader: React.FC = () => {
@@ -45,7 +46,7 @@ export const WrappedHeader: React.FC = () => {
       <div className="wh-in">
         <Link to="/" className="wh-logo">Prajval<i>.</i></Link>
         <nav className="wh-nav" aria-label="Site">
-          {NAV.slice(0, 9).map((n) => item(n, '', n.label))}
+          {NAV.slice(0, 5).map((n) => item(n, '', n.label))}
         </nav>
         <div className="wh-tools">
           <ThemeToggle />

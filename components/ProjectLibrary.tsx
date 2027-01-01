@@ -28,7 +28,7 @@ function cardMedia(p:ProjectRecord){
   if(home && !home.video)return {src:home.src,alt:home.alt,kind:'From the project',photo:true};
   if(gallery)return {src:gallery.src,alt:gallery.alt,kind:p.slug==='dobot-plc'?'From the build':p.slug==='arms-asu'?'Organization mark':p.slug==='gotapri'?'Archived interface':p.slug==='caricature-drawing'?'Code output': ['air-guitar','air-mouse'].includes(p.slug)?'Demo still':p.slug==='manufacturing-line'?'Team showcase':'Local interface',photo:false};
 }
-function LibraryCard({p}:{p:ProjectRecord;key?:string}){
+export function LibraryCard({p}:{p:ProjectRecord;key?:string}){
   const media=cardMedia(p);
   return <Link onClick={p.slug==='bittle'?e=>{e.preventDefault();window.location.assign('/projects/bittle')}:undefined} to={p.href || '/projects/'+p.slug} className="group flex min-w-0 flex-col overflow-hidden border border-[#3d3228] bg-[#211b16] transition-colors hover:border-[#8a714c] hover:bg-[#282018] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4b87a]">
     {media && <div className="relative aspect-[16/10] overflow-hidden border-b border-[#3d3228] bg-[#14120f]">
