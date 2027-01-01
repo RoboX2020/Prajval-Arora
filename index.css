@@ -2,3 +2,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Plain dividers for the home page; kept out of the rounded "shape language" rules in index.html. */
+.sh-rule { border-color: #262626; }
+html.light .sh-rule { border-color: #e5e5e5; }

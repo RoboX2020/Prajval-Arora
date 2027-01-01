@@ -6,7 +6,8 @@ import { PERSON } from '../content';
 
 // A short, linear home for reviewers: who I am, selected projects, experience, then contact.
 // Colors use the shared origin palette so the light theme in index.html remaps them.
-const label = 'font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4b87a]';
+const caps = 'font-mono text-[10px] uppercase tracking-[0.2em]';
+const label = `${caps} text-[#d4b87a]`;
 const EMAIL = 'prajval.2029@gmail.com';
 
 const SelectedProjects = React.lazy(() => import('./SelectedProjects').then((m) => ({ default: m.SelectedProjects })));
@@ -71,14 +72,14 @@ const Row: React.FC<{ href?: string; children: React.ReactNode }> = ({ href, chi
 
 export const SimpleHome: React.FC = () => {
   React.useEffect(() => { document.title = 'Prajval Arora · Robotics engineer'; }, []);
-  const btn = `${label} inline-flex min-h-11 items-center gap-2 border border-[#5a4a32] px-4 py-2.5 text-[#e6d9c4] transition-colors hover:border-[#d4b87a]`;
+  const btn = `${caps} inline-flex min-h-11 items-center gap-2 border border-[#5a4a32] px-4 py-2.5 text-[#e6d9c4] transition-colors hover:border-[#d4b87a]`;
 
   return (
     <div className="origin-root min-h-screen bg-[#1c1814] text-[#e6d9c4] antialiased">
       <WrappedHeader />
       <main id="main" className="mx-auto site-shell px-5 pb-20">
         {/* Me */}
-        <section className="grid gap-8 border-b border-[#3d3228] pb-14 pt-14 md:grid-cols-[auto_1fr] md:items-center md:gap-12 md:pt-20">
+        <section className="grid gap-8 border-b sh-rule pb-14 pt-14 md:grid-cols-[auto_1fr] md:items-center md:gap-12 md:pt-20">
           <img src="/portraits/6616-640.webp" alt="Prajval Arora on an Arizona street, white shirt, backpack" width={176} height={235} fetchPriority="high" decoding="async" className="h-40 w-32 border border-[#3d3228] object-cover md:h-56 md:w-44" />
           <div className="min-w-0">
             <p className={label}>Robotics and Autonomous Systems · Arizona State University</p>
@@ -90,7 +91,7 @@ export const SimpleHome: React.FC = () => {
               Sophomore (B.S.E. expected May 2029, Grand Challenges Scholar) and lab assistant in Prof. Sangram Redkar's research group at ASU. Open to summer 2027 internships.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#projects" className={`${label} inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] bg-[#c4a35a] px-4 py-2.5 text-[#1c1814] transition-opacity hover:opacity-90`}>See projects</a>
+              <a href="#projects" className={`${caps} inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] bg-[#c4a35a] px-4 py-2.5 font-medium text-[#1c1814] transition-opacity hover:opacity-90`}>See projects</a>
               <a href={PERSON.resume} className={btn}><FileText size={14} /> Resume</a>
               <a href={`mailto:${EMAIL}`} className={btn}><Mail size={14} /> Email</a>
               <a href={PERSON.linkedin} target="_blank" rel="noreferrer" className={btn}>LinkedIn <ArrowUpRight size={13} /></a>
@@ -108,7 +109,7 @@ export const SimpleHome: React.FC = () => {
 
         {/* Experience */}
         <section id="experience" className="scroll-mt-20 pt-16">
-          <div className="mb-2 flex items-baseline justify-between gap-4 border-b border-[#3d3228] pb-4">
+          <div className="mb-2 flex items-baseline justify-between gap-4 border-b sh-rule pb-4">
             <h2 className="font-display text-3xl text-[#f0e6d4] md:text-4xl">Experience</h2>
             <a href={PERSON.resume} className={`${label} inline-flex items-center gap-1`}>Full resume <ArrowUpRight size={13} /></a>
           </div>
@@ -136,7 +137,7 @@ export const SimpleHome: React.FC = () => {
 
         {/* Also */}
         <section className="pt-10">
-          <div className="mb-2 border-b border-[#3d3228] pb-4"><h2 className="font-display text-3xl text-[#f0e6d4] md:text-4xl">Leadership and recognition</h2></div>
+          <div className="mb-2 border-b sh-rule pb-4"><h2 className="font-display text-3xl text-[#f0e6d4] md:text-4xl">Leadership and recognition</h2></div>
           <ul className="divide-y divide-[#3d3228]">
             {ALSO.map((a) => (
               <li key={a.text} className="py-4 text-sm leading-relaxed text-[#c4b49a]">
@@ -147,19 +148,19 @@ export const SimpleHome: React.FC = () => {
         </section>
 
         {/* Contact */}
-        <section id="connect" className="mt-16 scroll-mt-20 border border-[#3d3228] bg-[#241c16] p-7 md:p-10">
+        <div id="connect" className="mt-16 scroll-mt-20 border border-[#3d3228] bg-[#241c16] p-7 md:p-10">
           <p className={label}>Contact</p>
           <h2 className="mt-3 font-display text-4xl text-[#f0e6d4] md:text-5xl">Let's talk.</h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#b8a894]">The fastest way to reach me is email.</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`mailto:${EMAIL}`} className={`${label} inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] bg-[#c4a35a] px-4 py-2.5 text-[#1c1814] transition-opacity hover:opacity-90`}><Mail size={14} /> {EMAIL}</a>
+            <a href={`mailto:${EMAIL}`} className={`${caps} inline-flex min-h-11 items-center gap-2 border border-[#d4b87a] bg-[#c4a35a] px-4 py-2.5 font-medium text-[#1c1814] transition-opacity hover:opacity-90`}><Mail size={14} /> {EMAIL}</a>
             <a href={PERSON.calendly} target="_blank" rel="noreferrer" className={btn}>Book a 30-minute call <ArrowUpRight size={13} /></a>
             <a href={PERSON.linkedin} target="_blank" rel="noreferrer" className={btn}>LinkedIn <ArrowUpRight size={13} /></a>
             <a href={PERSON.github} target="_blank" rel="noreferrer" className={btn}>GitHub <ArrowUpRight size={13} /></a>
           </div>
-        </section>
+        </div>
 
-        <footer className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t border-[#3d3228] pt-6">
+        <footer className="mt-12 flex flex-wrap items-baseline justify-between gap-4 border-t sh-rule pt-6">
           <p className="font-mono text-[10px] uppercase tracking-wider text-[#a89884]">© {new Date().getFullYear()} Prajval Arora</p>
           <nav aria-label="More" className="flex flex-wrap gap-x-5 gap-y-2">
             {MORE.map(([t, h]) => (h === '/projects/bittle' || h === '/playbook')

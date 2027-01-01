@@ -12,7 +12,7 @@ export const SelectedProjects: React.FC = () => {
   const projects = SELECTED.map((s) => PROJECT_LIBRARY.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   return (
     <>
-      <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-[#3d3228] pb-4">
+      <div className="mb-6 flex items-baseline justify-between gap-4 border-b sh-rule pb-4">
         <h2 className="font-display text-3xl text-[#f0e6d4] md:text-4xl">Selected projects</h2>
         <Link to="/projects" className={`${label} inline-flex items-center gap-1`}>All {PROJECT_LIBRARY.length} projects <ArrowUpRight size={13} /></Link>
       </div>
